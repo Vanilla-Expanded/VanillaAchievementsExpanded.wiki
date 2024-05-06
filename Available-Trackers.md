@@ -20,6 +20,7 @@ If no `kindDef` is specified, any animal being bonded will count
 ## BuildingTracker
 **Description**
 Counts the amount of built buildings of a given def. It doesn't check if the buildings are still existing, only that their construction was finalized. 
+
 **Fields**  
 `def` the ThingDef building being built.  
 `madeFrom` the stuff ThingDef it is being made from.  
@@ -32,6 +33,7 @@ If no `madeFrom` is specified, any stuff will count (including buildings with no
 ## MultipleBuildingTracker(Inherits from BuildingTracker)
 **Description**
 Counts the amount of built buildings of a given list of defs. It doesn't check if the buildings are still existing, only that their construction was finalized. 
+
 **Fields**  
 `buildingsList` a list of ThingDefs being built. Any of the buildings in the list will count towards the achievement.
 
@@ -43,6 +45,7 @@ _No fields required for this tracker, and no fields from BuildingTracker will be
 ## EntitiesInHoldTracker (Anomaly DLC)
 **Description**
 Tracks the amount of Anomaly entities held in containment
+
 **Fields**  
 `totalEntities` if set to a number larger than 0, the tracker will just count the total number of entities held, regardless of type. If 0 or not specified, it will instead use entitiesList.
 `entitiesList` a Dictionary of ThingDef and int to specify entity defs and count for each of them.
@@ -61,7 +64,8 @@ Dictionary example for `entitiesList`:
 ```
 ## HediffDeathTracker
 **Description**
-Tracks when a pawn dies, and the health condition that caused its death
+Tracks when a pawn dies, and the health condition that caused its death.
+
 **Fields**  
 `def` the HediffDef that caused the pawn's death.  
 `count` the number of times a pawn needs to die under this specific hediff in order for it to unlock this achievement.
