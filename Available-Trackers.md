@@ -4,7 +4,7 @@ Here is a summary of all trackers:
 
 * [AnimalBondedTracker](#AnimalBondedTracker): Counts the number of animals of a given kindDef that have bonded with a colonist. It doesn't count the amount of animals currently bonded.  
 * [BuildingTracker](#BuildingTracker): Counts the amount of built buildings of a given def. It doesn't check if the buildings are still existing, only that their construction was finalized. 
-* [MultipleBuildingTracker](#MultipleBuildingTracker-Inherits_from_BuildingTracker-):
+* [MultipleBuildingTracker](#MultipleBuildingTracker_Inherits_from_BuildingTracker_):
 * [BuildingTracker](#BuildingTracker):
 * [BuildingTracker](#BuildingTracker):
 * [BuildingTracker](#BuildingTracker):
