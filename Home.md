@@ -7,7 +7,7 @@ If you are looking to add your own achievements for some mod you made, it's a pr
 
 All you have to do is make the proper AchievementDefs. You don't need to patch them in either. Just put them in Defs and if AchievementsExpanded is loaded it will generate the cards for your achievements. 
 
-## XML
+## AchievementDef XML
 
 The XML side of things is very straight forward, all you need is an AchievementDef. This will generate the appropriate Achievement card on start up.
 
@@ -62,7 +62,7 @@ Achievement Tab your achievement will go under. More information about achieveme
 </AchievementsExpanded.AchievementDef>
 ```
 
-### AchievementTab
+## AchievementTab XML
 Sort of like a new ResearchTabDef, except this is much more straight forward. Just create an AchievementTabDef with a unique defName and a good label (will be displayed on the tab). That's it. It will look something like this:
 ```xml
 <AchievementsExpanded.AchievementTabDef>
