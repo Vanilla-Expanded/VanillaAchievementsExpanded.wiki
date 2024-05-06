@@ -406,6 +406,7 @@ Tracks amount of royal titles among colonists.
 **Fields**  
 `title` the RoyalTitleDef being tracked.  
 `count` the amount of colonists of this title **OR ABOVE** that will be tracked.  
+`countTemporary` is false by default. If set to true, it will also count temporary pawns such as royal permit labourers.
 
 **Additional Notes**  
 Note the "or above". A Knight will count for an achievement saying "Get 1 Acolyte"
@@ -477,8 +478,8 @@ This tracker counts wealth across the entire colony, meaning it will unlock if o
 Tracks amount of colonists belonging to a particular xenotype.
 
 **Fields**  
-`xenotypeDefs` a Dictionary of XenotypeDef and int specifying the xenotypes that will be counted and their amounts
-`countTemporary` is false by default. If set to true, it will also count temporary pawns such as royal permit labourers
+`xenotypeDefs` a Dictionary of XenotypeDef and int specifying the xenotypes that will be counted and their amounts.
+`countTemporary` is false by default. If set to true, it will also count temporary pawns such as royal permit labourers.
 
 Dictionary example for `xenotypeDefs`:
 ```xml
