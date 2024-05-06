@@ -400,6 +400,8 @@ If `coreModsOnly` is set to true, it will only care if **Vanilla** (base game an
 I do not recommend including both `def` and `tech` as the achievement can become unobtainable if a player unlocks all ResearchProjectDefs of that TechLevel but didn't unlock the ResearchProjectDef specified by `def` last. You should only use one or the other.  
 
 ## RoyalTitleTracker
+**Royalty DLC**
+
 **Description**
 Tracks amount of royal titles among colonists.
 
