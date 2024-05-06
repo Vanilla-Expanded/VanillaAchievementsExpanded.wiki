@@ -19,7 +19,7 @@ Here is a summary of all trackers:
 * [MentalBreakTracker](#MentalBreakTracker): Tracks mental breaks being triggered in a colonist.
 * [MoodTracker](#MoodTracker): Tracks the average colony mood.
 * [QuestTracker](#QuestTracker): Tracks quests completion and their outcome.
-* [RaceDefTracker and KindDefTracker](#RaceDefTracker_and_KindDefTracker):
+* [RaceDefTracker and KindDefTracker](#RaceDefTracker-and-KindDefTracker):
 * [MoodTracker](#MoodTracker):
 * [MoodTracker](#MoodTracker):
 * [MoodTracker](#MoodTracker):
