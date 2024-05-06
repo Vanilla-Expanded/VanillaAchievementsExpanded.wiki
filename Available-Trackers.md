@@ -4,15 +4,26 @@ Here is a summary of all trackers:
 
 * [AnimalBondedTracker](#AnimalBondedTracker): Counts the number of animals of a given kindDef that have bonded with a colonist. It doesn't count the amount of animals currently bonded.  
 * [BuildingTracker](#BuildingTracker): Counts the amount of built buildings of a given def. It doesn't check if the buildings are still existing, only that their construction was finalized. 
-* [MultipleBuildingTracker](#MultipleBuildingTracker):
-* [BuildingTracker](#BuildingTracker):
-* [BuildingTracker](#BuildingTracker):
-* [BuildingTracker](#BuildingTracker):
-* [BuildingTracker](#BuildingTracker):
-* [BuildingTracker](#BuildingTracker):
-* [BuildingTracker](#BuildingTracker):
-* [BuildingTracker](#BuildingTracker):
-
+* [MultipleBuildingTracker](#MultipleBuildingTracker): Counts the amount of built buildings of a given list of defs. It doesn't check if the buildings are still existing, only that their construction was finalized. 
+* [ShipBuildingTracker](#ShipBuildingTracker): This tracker is solely made to track the completion of building an end game Ship so there is probably no reason to use this as it is already included in an achievement provided by this mod.  
+* [EntitiesInHoldTracker](#EntitiesInHoldTracker): Tracks the amount of Anomaly entities held in containment.
+* [HediffDeathTracker](#HediffDeathTracker): Tracks when a pawn dies, and the health condition that caused its death.
+* [HediffTracker](#HediffTracker): Tracks pawns having a hediff.
+* [MultiHediffTracker](#MultiHediffTracker): Tracks pawns having a list of hediffs.
+* [IncidentTracker](#IncidentTracker): Tracks an incident being triggered.
+* [IncidentSeasonalTracker](#IncidentSeasonalTracker): Tracks an incident being triggered in a given season.
+* [ItemTracker](#ItemTracker): Tracks the amount of items possessed by the colony.
+* [ItemCraftTracker](#ItemCraftTracker): Tracks the amount of items crafted by a colonist. 
+* [KillTracker](#KillTracker): Tracks the amount of pawns killed.
+* [BondedAnimalOnFireTracker](#BondedAnimalOnFireTracker): Same functionality as KillTracker except the pawn being killed must have a bond and also be on fire.
+* [MentalBreakTracker](#MentalBreakTracker): Tracks mental breaks being triggered in a colonist.
+* [MoodTracker](#MoodTracker): Tracks the average colony mood.
+* [QuestTracker](#QuestTracker): Tracks quests completion and their outcome.
+* [RaceDefTracker and KindDefTracker](#RaceDefTracker_and_KindDefTracker):
+* [MoodTracker](#MoodTracker):
+* [MoodTracker](#MoodTracker):
+* [MoodTracker](#MoodTracker):
+* [MoodTracker](#MoodTracker):
 
 **If a tracker has "Inherits from..." in the title, it means you can use whatever fields are provided in the "Parent" tracker.**
 
@@ -49,14 +60,18 @@ Counts the amount of built buildings of a given list of defs. It doesn't check i
 **Fields**  
 `buildingsList` a list of ThingDefs being built. Any of the buildings in the list will count towards the achievement.
 
-## ShipBuildingTracker (Inherits from BuildingTracker)
+## ShipBuildingTracker
+**Inherits from BuildingTracker**
+
 **Description**
 This tracker is solely made to track the completion of building an end game Ship so there is probably no reason to use this as it is already included in an achievement provided by this mod.  
 _No fields required for this tracker, and no fields from BuildingTracker will be used or checked._
 
-## EntitiesInHoldTracker (Anomaly DLC)
+## EntitiesInHoldTracker
+**Anomaly DLC**
+
 **Description**
-Tracks the amount of Anomaly entities held in containment
+Tracks the amount of Anomaly entities held in containment.
 
 **Fields**  
 `totalEntities` if set to a number larger than 0, the tracker will just count the total number of entities held, regardless of type. If 0 or not specified, it will instead use entitiesList.
@@ -88,7 +103,8 @@ If no `def` is specified, it will count for all HediffDefs.
 
 ## HediffTracker
 **Description**
-Tracks pawns having a hediff
+Tracks pawns having a hediff.
+
 **Fields**  
 `def` the HediffDef applied to a pawn.  
 `count` the number of times the HediffDef will need to be applied for this achievement to be unlocked.
@@ -96,9 +112,12 @@ Tracks pawns having a hediff
 **Additional Notes**  
 If no `def` is specified, any HediffDef will be counted.  
 
-## MultiHediffTracker (Inherits HediffTracker)
+## MultiHediffTracker
+**Inherits from HediffTracker**
+
 **Description**
-Tracks pawns having a list of hediffs
+Tracks pawns having a list of hediffs.
+
 **Fields**  
 `defs` the HediffDefs being tracked.  
 count -> There is no count field, however `defs` is a dictionary meaning it takes in 2 inputs. The second input is the count.
@@ -119,7 +138,8 @@ HediffTracker fields are there, but are not applicable for this tracker. It won'
 
 ## IncidentTracker
 **Description**
-Tracks an incident being triggered
+Tracks an incident being triggered.
+
 **Fields**  
 `def` the IncidentDef being tracked.  
 `count` the number of times this Incident must trigger in order for this achievement to be unlocked.  
@@ -127,15 +147,19 @@ Tracks an incident being triggered
 **Additional Notes**  
 If no `def` is specified, any Incident will count
 
-## IncidentSeasonalTracker (inherits IncidentTracker)
+## IncidentSeasonalTracker
+**Inherits from IncidentTracker**
+
 **Description**
-Tracks an incident being triggered in a given season
+Tracks an incident being triggered in a given season.
+
 **Fields**  
 `allowedSeasons` the Seasons this incident must occur in for it to be counted.
 
 ## ItemTracker
 **Description**
-Tracks the amount of items possessed by the colony
+Tracks the amount of items possessed by the colony.
+
 **Fields**  
 `def` the ThingDef of the item being tracked.  
 `count` the number of this item you need in your colony for this achievement to be unlocked.
@@ -149,7 +173,8 @@ This tracker is checked every 2000 ticks to track item counts in the colony.
 
 ## ItemCraftTracker
 **Description**
-Tracks the amount of items crafted by a colonist
+Tracks the amount of items crafted by a colonist.
+
 **Fields**  
 `def` the ThingDef of the item being crafted.  
 `madeFrom` the ThingDef of the Stuff of the `def`.  
@@ -164,7 +189,8 @@ If no `Quality` is specified, any will count. Qualities that are higher than wha
 
 ## KillTracker
 **Description**
-Tracks the amount of pawns killed
+Tracks the amount of pawns killed.
+
 **Fields**  
 `kindDef` the PawnKindDef of the pawn being killed.  
 `raceDef` the ThingDef (race) of the pawn being killed.  
@@ -179,14 +205,17 @@ If no `raceDef` is specified and no `kindDef` was specified either, all kills wi
 If no `factionDefs` are specified, all factions will count.  
 If no `instigatorFactionDefs` are specified, kills from any faction will count. (Not recommended, raiders will bloat the count).  
 
-## BondedAnimalOnFireTracker (Inherits from KillTracker)
+## BondedAnimalOnFireTracker
+**Inherits from KillTracker **
+
 **Description**
 Same functionality as KillTracker except the pawn being killed must have a bond and also be on fire.  
 No additional fields included.  
 
 ## MentalBreakTracker
 **Description**
-Tracks mental breaks being triggered in a colonist
+Tracks mental breaks being triggered in a colonist.
+
 **Fields**  
 `def` the MentalBreakDef being triggered by a pawn.   
 `count` the number of times a Mental Break must occur in order for this achievement to unlock.  
@@ -198,7 +227,8 @@ If no `def` is included, it will count all Mental Breaks.
 
 ## MoodTracker
 **Description**
-Tracks the average colony mood
+Tracks the average colony mood.
+
 **Fields**  
 `mood` the MoodRating being compared.  Options: Below, Equal, Above.  
 `average` the average of the colony being tracked.  
@@ -209,7 +239,8 @@ Use `mood` to determine whether you want to track having _less than, equal to, o
 
 ## QuestTracker
 **Description**
-Tracks quests completion and their outcome
+Tracks quests completion and their outcome.
+
 **Fields**  
 `def` the QuestScriptDef being tracked.  
 `outcome` the Quest outcome required in order for this to be counted. Options: Unknown, Success, Fail, InvalidPreAcceptance.  
@@ -221,7 +252,8 @@ If `def` is null, any QuestScriptDef will be counted.
 
 ## RaceDefTracker and KindDefTracker
 **Description**
-Tracks amount of pawns in the colony
+Tracks amount of pawns in the colony.
+
 **Fields**  
 `raceDefs` the ThingDefs (race of the Pawn) being tracked. (Exclusive to RaceDefTracker)
 `kindDefs` the PawnKindDefs being tracked.  (Exclusive to KindDefTracker)
