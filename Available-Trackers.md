@@ -19,6 +19,7 @@ Here is a summary of all trackers:
 * [KillTrackerWithOr](#KillTrackerWithOr): Tracks the amount of pawns killed, checking against a list.
 * [BondedAnimalOnFireTracker](#BondedAnimalOnFireTracker): Same functionality as KillTracker except the pawn being killed must have a bond and also be on fire.
 * [MentalBreakTracker](#MentalBreakTracker): Tracks mental breaks being triggered in a colonist.
+* [ModAmountTracker](#ModAmountTracker): Tracks number of mods active on the modlist.
 * [MoodTracker](#MoodTracker): Tracks the average colony mood.
 * [NociosphereTracker](#NociosphereTracker): Tracks activations of a Nociosphere.
 * [PlantTracker](#PlantTracker): Tracks amount of plants harvested by colonists.
@@ -271,6 +272,16 @@ Tracks mental breaks being triggered in a colonist.
 **Additional Notes**  
 If no `def` is included, it will count all Mental Breaks.  
 `count` and `consecutive` are not mutually exclusive. You can have a card like: "Have 3 pawns HidingInRoom 5 times total."   
+
+## ModAmountTracker
+**Description**
+Tracks number of mods active on the modlist.
+
+**Fields**  
+`amountOfMods` the amount of mods that will unlock the achievement.
+
+**Additional Notes**  
+This tracker doesn't hook to any base game method, so it just runs once when loading a save or making a new game.
 
 ## MoodTracker
 **Description**
