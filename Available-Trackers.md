@@ -24,10 +24,10 @@ Here is a summary of all trackers:
 * [RecordTimeTracker](#RecordTimeTracker): Tracks records made by the game. These are the ones that appear on the History -> Statistics screen.
 * [ResearchTracker](#ResearchTracker): Tracks research projects.
 * [SettlementDefeatTracker](#SettlementDefeatTracker): Tracks a settlement being defeated by the player.
-* [SettlementDefeatTracker](#SettlementDefeatTracker): Tracks skills of the colonists.
-* [SettlementDefeatTracker](#SettlementDefeatTracker): Tracks game time passed.
-* [SettlementDefeatTracker](#SettlementDefeatTracker): Tracks trades being completed.
-* [SettlementDefeatTracker](#SettlementDefeatTracker): Tracks colony wealth.
+* [SkillTracker](#SkillTracker): Tracks skills of the colonists.
+* [TimeTracker](#TimeTracker): Tracks game time passed.
+* [TraderTracker](#TraderTracker): Tracks trades being completed.
+* [WealthTracker](#WealthTracker): Tracks colony wealth.
 
 **If a tracker has "Inherits from..." in the title, it means you can use whatever fields are provided in the "Parent" tracker.**
 
