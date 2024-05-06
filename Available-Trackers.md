@@ -2,7 +2,7 @@ These are the trackers that can be added to the AchievementDef. As their name su
 
 Here is a summary of all trackers:
 
-* AnimalBondedTracker  
+* [AnimalBondedTracker](AnimalBondedTracker)
 
 
 **If a tracker has "Inherits from..." in the title, it means you can use whatever fields are provided in the "Parent" tracker.**
