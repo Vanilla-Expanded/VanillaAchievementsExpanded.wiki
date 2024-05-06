@@ -2,7 +2,16 @@ These are the trackers that can be added to the AchievementDef. As their name su
 
 Here is a summary of all trackers:
 
-* [AnimalBondedTracker](#AnimalBondedTracker)
+* [AnimalBondedTracker](#AnimalBondedTracker): Counts the number of animals of a given kindDef that have bonded with a colonist. It doesn't count the amount of animals currently bonded.  
+* [BuildingTracker](#BuildingTracker): Counts the amount of built buildings of a given def. It doesn't check if the buildings are still existing, only that their construction was finalized. 
+* [MultipleBuildingTracker](#MultipleBuildingTracker):
+* [BuildingTracker](#BuildingTracker):
+* [BuildingTracker](#BuildingTracker):
+* [BuildingTracker](#BuildingTracker):
+* [BuildingTracker](#BuildingTracker):
+* [BuildingTracker](#BuildingTracker):
+* [BuildingTracker](#BuildingTracker):
+* [BuildingTracker](#BuildingTracker):
 
 
 **If a tracker has "Inherits from..." in the title, it means you can use whatever fields are provided in the "Parent" tracker.**
