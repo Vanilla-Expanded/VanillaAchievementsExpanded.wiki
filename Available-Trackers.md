@@ -7,6 +7,7 @@ Here is a summary of all trackers:
 * [MultipleBuildingTracker](#MultipleBuildingTracker): Counts the amount of built buildings of a given list of defs. It doesn't check if the buildings are still existing, only that their construction was finalized. 
 * [ShipBuildingTracker](#ShipBuildingTracker): This tracker is solely made to track the completion of building an end game Ship so there is probably no reason to use this as it is already included in an achievement provided by this mod.  
 * [EntitiesInHoldTracker](#EntitiesInHoldTracker): Tracks the amount of Anomaly entities held in containment.
+* [GeneAddedTracker](#GeneAddedTracker): Tracks the amount of given genes present in colonists.
 * [HediffDeathTracker](#HediffDeathTracker): Tracks when a pawn dies, and the health condition that caused its death.
 * [HediffTracker](#HediffTracker): Tracks pawns having a hediff.
 * [MultiHediffTracker](#MultiHediffTracker): Tracks pawns having a list of hediffs.
@@ -15,19 +16,25 @@ Here is a summary of all trackers:
 * [ItemTracker](#ItemTracker): Tracks the amount of items possessed by the colony.
 * [ItemCraftTracker](#ItemCraftTracker): Tracks the amount of items crafted by a colonist. 
 * [KillTracker](#KillTracker): Tracks the amount of pawns killed.
+* [KillTrackerWithOr](#KillTrackerWithOr): Tracks the amount of pawns killed, checking against a list.
 * [BondedAnimalOnFireTracker](#BondedAnimalOnFireTracker): Same functionality as KillTracker except the pawn being killed must have a bond and also be on fire.
 * [MentalBreakTracker](#MentalBreakTracker): Tracks mental breaks being triggered in a colonist.
 * [MoodTracker](#MoodTracker): Tracks the average colony mood.
+* [NociosphereTracker](#NociosphereTracker): Tracks activations of a Nociosphere.
+* [PlantTracker](#PlantTracker): Tracks amount of plants harvested by colonists.
+* [PrisonerJoinedTracker](#PrisonerJoinedTracker): Tracks amount of prisoners on the colony.
 * [QuestTracker](#QuestTracker): Tracks quests completion and their outcome.
 * [RaceDefTracker and KindDefTracker](#RaceDefTracker-and-KindDefTracker):
 * [RecordEventTracker](#RecordEventTracker): Tracks records made by the game. These are the ones that appear on the History -> Statistics screen.
 * [RecordTimeTracker](#RecordTimeTracker): Tracks records made by the game. These are the ones that appear on the History -> Statistics screen.
 * [ResearchTracker](#ResearchTracker): Tracks research projects.
+* [RoyalTitleTracker](#RoyalTitleTracker): Tracks amount of royal titles among colonists.
 * [SettlementDefeatTracker](#SettlementDefeatTracker): Tracks a settlement being defeated by the player.
 * [SkillTracker](#SkillTracker): Tracks skills of the colonists.
 * [TimeTracker](#TimeTracker): Tracks game time passed.
 * [TraderTracker](#TraderTracker): Tracks trades being completed.
 * [WealthTracker](#WealthTracker): Tracks colony wealth.
+* [XenotypeDefTracker](#XenotypeDefTracker): Tracks amount of colonists belonging to a particular xenotype.
 
 **If a tracker has "Inherits from..." in the title, it means you can use whatever fields are provided in the "Parent" tracker.**
 
@@ -93,6 +100,30 @@ Dictionary example for `entitiesList`:
     </lie>
 </entitiesList>
 ```
+
+## GeneAddedTracker
+**Biotech DLC**
+
+**Description**
+Tracks the amount of given genes present in colonists.
+
+**Fields**  
+`genesList` a Dictionary of Genedef and int specifying the genes that will be counted and their amounts
+
+Dictionary example for `genesList`:
+```xml
+<genesList>
+    <li>
+        <key>Hemogenic</key>
+        <value>2</value>
+    </li>
+    <li>
+        <key>Hair_SnowWhite</key>
+        <value>3</value>
+    </lie>
+</genesList>
+```
+
 ## HediffDeathTracker
 **Description**
 Tracks when a pawn dies, and the health condition that caused its death.
@@ -209,6 +240,18 @@ If no `raceDef` is specified and no `kindDef` was specified either, all kills wi
 If no `factionDefs` are specified, all factions will count.  
 If no `instigatorFactionDefs` are specified, kills from any faction will count. (Not recommended, raiders will bloat the count).  
 
+## KillTrackerWithOr
+**Inherits from KillTracker**
+
+**Description**
+Tracks the amount of pawns killed, checking against a list.
+
+**Fields**  
+`kindDefList` a Dictionary of PawnKindDef and int specifying the PawnKindDefs that will be counted and their amounts
+
+**Additional Notes**  
+`kindDef` and `raceDef` are ignored if present  
+
 ## BondedAnimalOnFireTracker
 **Inherits from KillTracker **
 
@@ -240,6 +283,30 @@ Tracks the average colony mood.
 **Additional Notes**  
 Use `mood` to determine whether you want to track having _less than, equal to, or greater than_ the `average`.   
 `mood` is not optional and must be included in order for this Tracker to work properly.  
+
+## NociosphereTracker
+**Anomaly DLC**
+
+**Description**
+Tracks activations of a Nociosphere.
+
+**Fields**  
+`nociosphereActivations` the number of times a Nociosphere needs to be activated to trigger the achievement. This will count both player activations and accidental ones.  
+
+## PlantTracker
+**Description**
+Tracks amount of plants harvested by colonists.
+
+**Fields**  
+`def` the ThingDef of the plant to check.
+`count` the amount of plants to harvest.  
+
+## PrisonerJoinedTracker
+**Description**
+Tracks amount of prisoners on the colony.
+
+**Fields**  
+`numberOfPrisoners` the amount of prisoners that will trigger the achievement.  
 
 ## QuestTracker
 **Description**
@@ -332,6 +399,17 @@ If `coreModsOnly` is set to true, it will only care if **Vanilla** (base game an
 
 I do not recommend including both `def` and `tech` as the achievement can become unobtainable if a player unlocks all ResearchProjectDefs of that TechLevel but didn't unlock the ResearchProjectDef specified by `def` last. You should only use one or the other.  
 
+## RoyalTitleTracker
+**Description**
+Tracks amount of royal titles among colonists.
+
+**Fields**  
+`title` the RoyalTitleDef being tracked.  
+`count` the amount of colonists of this title **OR ABOVE** that will be tracked.  
+
+**Additional Notes**  
+Note the "or above". A Knight will count for an achievement saying "Get 1 Acolyte"
+
 ## SettlementDefeatTracker
 **Description**
 Tracks a settlement being defeated by the player.
@@ -391,3 +469,27 @@ Tracks colony wealth.
 
 **Additional Notes**  
 This tracker counts wealth across the entire colony, meaning it will unlock if one Map of the player satisfies the condition.  
+
+## XenotypeDefTracker
+**Biotech DLC**
+
+**Description**
+Tracks amount of colonists belonging to a particular xenotype.
+
+**Fields**  
+`xenotypeDefs` a Dictionary of XenotypeDef and int specifying the xenotypes that will be counted and their amounts
+`countTemporary` is false by default. If set to true, it will also count temporary pawns such as royal permit labourers
+
+Dictionary example for `xenotypeDefs`:
+```xml
+<xenotypeDefs>
+    <li>
+        <key>Sanguophage</key>
+        <value>2</value>
+    </li>
+    <li>
+        <key>Highmate</key>
+        <value>2</value>
+    </lie>
+</xenotypeDefs>
+```
