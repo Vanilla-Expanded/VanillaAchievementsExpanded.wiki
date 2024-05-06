@@ -41,7 +41,7 @@ If no `def` is specified, any building will count.
 If no `madeFrom` is specified, any stuff will count (including buildings with no stuff)
 
 ## MultipleBuildingTracker
-(Inherits from BuildingTracker) 
+**Inherits from BuildingTracker**
 **Description**
 Counts the amount of built buildings of a given list of defs. It doesn't check if the buildings are still existing, only that their construction was finalized. 
 
