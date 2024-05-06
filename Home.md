@@ -61,6 +61,9 @@ Achievement Tab your achievement will go under. More information about achieveme
 	<points>10</points>
 </AchievementsExpanded.AchievementDef>
 ```
+The resulting Achievement card is this (locked and unlocked):
+
+![](https://i.imgur.com/MnOi1Ed.png)
 
 ## AchievementTab XML
 Sort of like a new ResearchTabDef, except this is much more straight forward. Just create an AchievementTabDef with a unique defName and a good label (will be displayed on the tab). That's it. It will look something like this:
@@ -70,6 +73,10 @@ Sort of like a new ResearchTabDef, except this is much more straight forward. Ju
 	<label>Main</label>
 </AchievementsExpanded.AchievementTabDef>
 ```
+An example of two Achievement tabs:
+
+![](https://i.imgur.com/y6y7b1e.png)
+
 I recommend creating your own AchievementTab if you plan to add a lot of achievements, or if you have multiple mods you want categorized under a specific tab.
 
 
