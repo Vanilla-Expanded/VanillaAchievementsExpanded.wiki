@@ -10,6 +10,7 @@ Here is a summary of all trackers:
 ## AnimalBondedTracker  
 **Description**
 Counts the number of animals of a given kindDef that have bonded with a colonist. It doesn't count the amount of animals currently bonded.  
+
 **Fields**  
 `kindDef` the PawnKindDef of the animal being bonded.  
 `count` the number of animals that need to bond in order to unlock the achievement.  
