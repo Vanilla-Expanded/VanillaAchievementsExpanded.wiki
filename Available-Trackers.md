@@ -20,10 +20,14 @@ Here is a summary of all trackers:
 * [MoodTracker](#MoodTracker): Tracks the average colony mood.
 * [QuestTracker](#QuestTracker): Tracks quests completion and their outcome.
 * [RaceDefTracker and KindDefTracker](#RaceDefTracker-and-KindDefTracker):
-* [MoodTracker](#MoodTracker):
-* [MoodTracker](#MoodTracker):
-* [MoodTracker](#MoodTracker):
-* [MoodTracker](#MoodTracker):
+* [RecordEventTracker](#RecordEventTracker): Tracks records made by the game. These are the ones that appear on the History -> Statistics screen.
+* [RecordTimeTracker](#RecordTimeTracker): Tracks records made by the game. These are the ones that appear on the History -> Statistics screen.
+* [ResearchTracker](#ResearchTracker): Tracks research projects.
+* [SettlementDefeatTracker](#SettlementDefeatTracker): Tracks a settlement being defeated by the player.
+* [SettlementDefeatTracker](#SettlementDefeatTracker): Tracks skills of the colonists.
+* [SettlementDefeatTracker](#SettlementDefeatTracker): Tracks game time passed.
+* [SettlementDefeatTracker](#SettlementDefeatTracker): Tracks trades being completed.
+* [SettlementDefeatTracker](#SettlementDefeatTracker): Tracks colony wealth.
 
 **If a tracker has "Inherits from..." in the title, it means you can use whatever fields are provided in the "Parent" tracker.**
 
@@ -288,7 +292,8 @@ If `requireAll` is set to false, any PawnKindDef reaching their count will unloc
 
 ## RecordEventTracker
 **Description**
-Tracks records made by the game. These are the ones that appear on the History -> Statistics screen
+Tracks records made by the game. These are the ones that appear on the History -> Statistics screen.
+
 **Fields**  
 `def` the RecordDef being tracked.  
 `count` the count the RecordDef value must be equal or greater than.  
@@ -300,7 +305,8 @@ This tracker is for tracking RecordDefs that are event based. These are records 
 
 ## RecordTimeTracker  
 **Description**
-Tracks records made by the game. These are the ones that appear on the History -> Statistics screen
+Tracks records made by the game. These are the ones that appear on the History -> Statistics screen.
+
 **Fields**  
 `def` the RecordDef being tracked.  
 `count` the count the RecordDef value must be equal or greater than.  
@@ -312,7 +318,8 @@ This tracker is for tracking RecordDefs that are time based. These are records t
 
 ## ResearchTracker  
 **Description**
-Tracks research projects
+Tracks research projects.
+
 **Fields**  
 `def` the ResearchProjectDef being tracked upon the finishing of a project.  
 `tech` the TechLevel of all projects that must be finished in order for this achievement to unlock.  
@@ -327,7 +334,8 @@ I do not recommend including both `def` and `tech` as the achievement can become
 
 ## SettlementDefeatTracker
 **Description**
-Tracks a settlement being defeated by the player
+Tracks a settlement being defeated by the player.
+
 **Fields**  
 `def` the FactionDef the Settlement being destroyed needs to be in order to be counted.  
 `count` the total number of settlements defeated in order for this achievement to be unlocked.  
@@ -337,7 +345,8 @@ If `def` is not included it will count any settlement being destroyed.
 
 ## SkillTracker
 **Description**
-Tracks skills of the colonists
+Tracks skills of the colonists.
+
 **Fields**  
 `def` the SkillDef being tracked.  
 `level` the level the SkillDef needs to be in order to be counted.  
@@ -348,7 +357,8 @@ If `def` is not included any SkillDef will count.
 
 ## TimeTracker
 **Description**
-Tracks game time passed
+Tracks game time passed.
+
 **Fields**  
 `ticksPassed` the number of ticks that need to pass in order for this achievement to be unlocked.  
 `gameTime` (true / false) whether to count ticks while the game is paused (gameTime = false) or only count ticks while playing and game state is unpaused (gameTime = true).  
@@ -359,7 +369,8 @@ This tracker is solely for tracking time played. How you want to track that time
 
 ## TraderTracker  
 **Description**
-Tracks trades being completed
+Tracks trades being completed.
+
 **Fields**  
 `def` the ThingDef needed to be traded in order to count.  
 `count` the amount of ThingDefs needed to be traded in order for this achievement to unlock.  
@@ -373,7 +384,8 @@ If no `def` is included, everything traded will count.
 
 ## WealthTracker
 **Description**
-Tracks colony wealth
+Tracks colony wealth.
+
 **Fields**  
 `count` total wealth accumulated by the Colony in order for this achievement to unlock.  
 
