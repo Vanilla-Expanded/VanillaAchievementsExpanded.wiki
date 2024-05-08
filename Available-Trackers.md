@@ -244,11 +244,16 @@ Tracks pawns eating a thing.
 Tracks the amount of items possessed by the colony.
 
 **Fields**  
-`def` the ThingDef of the item being tracked.  
+`def` the ThingDef of the item being tracked. 
+ 
 `count` the number of this item you need in your colony for this achievement to be unlocked.
+
 `thingList` a list of ThingDefs to track. If this is used, then def is ignored.
+
 `mustHaveAll` if true, it checks that the player has all the items in thingList. If false or not specified, just one item being present will do.
+
 `considerQuality` if true, quality of items will be considered too.
+
 `quality`, by default is Normal, but you can specify it.
 
 **Additional Notes**  
