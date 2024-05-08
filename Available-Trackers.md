@@ -12,6 +12,7 @@ Here is a summary of all trackers:
 * [HediffDeathTracker](#HediffDeathTracker): Tracks when a pawn dies, and the health condition that caused its death.
 * [HediffTracker](#HediffTracker): Tracks pawns having a hediff.
 * [MultiHediffTracker](#MultiHediffTracker): Tracks pawns having a list of hediffs.
+* [IdeosTracker](#IdeosTracker): Counts the amount of different ideoligions present in the colony.
 * [IncidentTracker](#IncidentTracker): Tracks an incident being triggered.
 * [IncidentSeasonalTracker](#IncidentSeasonalTracker): Tracks an incident being triggered in a given season.
 * [ItemTracker](#ItemTracker): Tracks the amount of items possessed by the colony.
@@ -183,6 +184,13 @@ This would translate to "Have a pawn gain WoundInfection 3 times"
 
 **Additional Notes**  
 HediffTracker fields are there, but are not applicable for this tracker. It won't throw an error if you include them but they won't be checked / counted.
+
+## IdeosTracker
+**Description**
+Counts the amount of different ideoligions present in the colony.
+
+**Fields**  
+`count` the desired amount of different ideoligions.  
 
 ## IncidentTracker
 **Description**
