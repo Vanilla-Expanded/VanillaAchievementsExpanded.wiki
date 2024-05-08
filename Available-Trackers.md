@@ -87,6 +87,7 @@ Tracks the amount of Anomaly entities held in containment.
 
 **Fields**  
 `totalEntities` if set to a number larger than 0, the tracker will just count the total number of entities held, regardless of type. If 0 or not specified, it will instead use entitiesList.
+
 `entitiesList` a Dictionary of ThingDef and int to specify entity defs and count for each of them.
 Dictionary example for `entitiesList`:
 ```xml
