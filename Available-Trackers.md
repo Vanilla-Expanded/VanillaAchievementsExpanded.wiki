@@ -154,9 +154,13 @@ Tracks pawns having a hediff.
 
 **Fields**  
 `def` the HediffDef applied to a pawn.  
+
 `count` the number of times the HediffDef will need to be applied for this achievement to be unlocked.
+
 `onlyCountSlaves` false by default, if true, only slaves of the colony will be considered to unlock the achievement
+
 `onlyCountGhouls` false by default, if true, only ghouls of the colony will be considered to unlock the achievement
+
 `countAllMapPawns` false by default, if true, all pawns will be considered to unlock the achievement, instead of only colony pawns
 
 **Additional Notes**  
@@ -264,11 +268,15 @@ This tracker is checked every 2000 ticks to track item counts in the colony.
 Tracks the amount of items crafted by a colonist.
 
 **Fields**  
-`def` the ThingDef of the item being crafted.  
-`madeFrom` the ThingDef of the Stuff of the `def`.  
-`quality` the minimum Quality of the item being crafted.  
-`count` the number of times this item needs to be crafted in order for this achievement to be unlocked.  
-`includeingredient` if specified, it will check for this ThingDef as an ingredient for the item being crafted
+* `def` the ThingDef of the item being crafted.  
+
+* `madeFrom` the ThingDef of the Stuff of the `def`.  
+
+* `quality` the minimum Quality of the item being crafted.  
+
+* `count` the number of times this item needs to be crafted in order for this achievement to be unlocked.  
+
+* `includeingredient` if specified, it will check for this ThingDef as an ingredient for the item being crafted
 
 **Additional Notes**  
 If no `def` is specified, any item will count.  
