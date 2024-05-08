@@ -253,6 +253,9 @@ Tracks the amount of pawns killed.
 `factionDefs` the factions the pawn being killed must belong to in order to count.  
 `instigatorFactionDefs` the factions the instigator (pawn / object doing the killing) must belong to in order to count.  
 `count` the number of kills given the other checks are true in order for this achievement to count.  
+`xenotypeDef` the XenotypeDef of the pawn being killed. 
+`instigatorThingDef` the ThingDef of the instigator doing the killing. 
+`weaponDef` the ThingDef of the weapon used by the instigator of the killing.
 
 **Additional Notes**  
 `kindDef` and `raceDef` are interchangeable. Use whichever one is more appropriate.  
