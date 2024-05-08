@@ -21,6 +21,7 @@ Here is a summary of all trackers:
 * [KillTracker](#KillTracker): Tracks the amount of pawns killed.
 * [KillTrackerWithOr](#KillTrackerWithOr): Tracks the amount of pawns killed, checking against a list.
 * [BondedAnimalOnFireTracker](#BondedAnimalOnFireTracker): Same functionality as KillTracker except the pawn being killed must have a bond and also be on fire.
+* [MechClusterDefeatTracker](#MechClusterDefeatTracker): Tracks amount of mech clusters defeated by the player.
 * [MentalBreakTracker](#MentalBreakTracker): Tracks mental breaks being triggered in a colonist.
 * [ModAmountTracker](#ModAmountTracker): Tracks number of mods active on the modlist.
 * [MoodTracker](#MoodTracker): Tracks the average colony mood.
@@ -300,6 +301,13 @@ Tracks the amount of pawns killed, checking against a list.
 **Description**
 Same functionality as KillTracker except the pawn being killed must have a bond and also be on fire.  
 No additional fields included.  
+
+## MechClusterDefeatTracker
+**Description**
+Tracks amount of mech clusters defeated by the player.
+
+**Fields**  
+`count` the amount of mech clusters defeated.
 
 ## MentalBreakTracker
 **Description**
