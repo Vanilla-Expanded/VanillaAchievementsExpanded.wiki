@@ -153,6 +153,9 @@ Tracks pawns having a hediff.
 **Fields**  
 `def` the HediffDef applied to a pawn.  
 `count` the number of times the HediffDef will need to be applied for this achievement to be unlocked.
+`onlyCountSlaves` false by default, if true, only slaves of the colony will be considered to unlock the achievement
+`onlyCountGhouls` false by default, if true, only ghouls of the colony will be considered to unlock the achievement
+`countAllMapPawns` false by default, if true, all pawns will be considered to unlock the achievement, instead of only colony pawns
 
 **Additional Notes**  
 If no `def` is specified, any HediffDef will be counted.  
