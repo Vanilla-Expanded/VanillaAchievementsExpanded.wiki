@@ -15,6 +15,7 @@ Here is a summary of all trackers:
 * [IdeosTracker](#IdeosTracker): Counts the amount of different ideoligions present in the colony.
 * [IncidentTracker](#IncidentTracker): Tracks an incident being triggered.
 * [IncidentSeasonalTracker](#IncidentSeasonalTracker): Tracks an incident being triggered in a given season.
+* [IngestionTracker](#IngestionTracker): Tracks pawns eating a thing.
 * [ItemTracker](#ItemTracker): Tracks the amount of items possessed by the colony.
 * [ItemCraftTracker](#ItemCraftTracker): Tracks the amount of items crafted by a colonist. 
 * [KillTracker](#KillTracker): Tracks the amount of pawns killed.
@@ -211,6 +212,23 @@ Tracks an incident being triggered in a given season.
 
 **Fields**  
 `allowedSeasons` the Seasons this incident must occur in for it to be counted.
+
+## IngestionTracker
+**Description**
+Tracks pawns eating a thing.
+
+**Fields**  
+
+`count` the amount of ingestions
+`ingestorThingDef` the ThingDef of the pawn doing the eating
+`ingestorsThingDefs` same as ingestorThingDef, but on a list, to specify different ThingDefs of pawns doing the eating
+`foodDef` the ThingDef of the thing being eaten
+`checkIfCorpse` false by default. If true it will check if the item is a Corpse
+`checkIfTree` false by default. If true it will check if the item is a Tree
+`onlyCountAnimals` false by default. If true it will only check animals and not Humanlikes. This variable is the first thing checked
+`onlyPlayerFaction` true by default. If false it will check for pawns eating that are not part of the player faction
+`quality` checks for a given quality of the item being eaten (useless in vanilla as food never has quality)     
+`includeIngredientDef` checks for a given ThingDef as an ingredient of the thing being eaten
 
 ## ItemTracker
 **Description**
