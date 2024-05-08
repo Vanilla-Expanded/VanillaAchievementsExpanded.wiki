@@ -47,8 +47,8 @@ Here is a summary of all trackers:
 Counts the number of animals of a given kindDef that have bonded with a colonist. It doesn't count the amount of animals currently bonded.  
 
 **Fields**  
-`kindDef` the PawnKindDef of the animal being bonded.  
-`count` the number of animals that need to bond in order to unlock the achievement.  
+* `kindDef` the PawnKindDef of the animal being bonded.  
+* `count` the number of animals that need to bond in order to unlock the achievement.  
 
 **Additional Notes**  
 If no `kindDef` is specified, any animal being bonded will count  
@@ -65,9 +65,9 @@ Counts the amount of naturally born children in the colony.
 Counts the amount of built buildings of a given def. It doesn't check if the buildings are still existing, only that their construction was finalized. 
 
 **Fields**  
-`def` the ThingDef building being built.  
-`madeFrom` the stuff ThingDef it is being made from.  
-`count` the number of times it needs to be built in order to unlock this achievement.  
+* `def` the ThingDef building being built.  
+* `madeFrom` the stuff ThingDef it is being made from.  
+* `count` the number of times it needs to be built in order to unlock this achievement.  
 
 **Additional Notes**  
 If no `def` is specified, any building will count.  
@@ -141,9 +141,9 @@ Dictionary example for `genesList`:
 Tracks when a pawn dies, and the health condition that caused its death.
 
 **Fields**  
-`def` the HediffDef that caused the pawn's death.  
-`count` the number of times a pawn needs to die under this specific hediff in order for it to unlock this achievement.
-`onlyCountPlayerPawns` is true by default. If false, it will also count deaths of non-player pawns.
+* `def` the HediffDef that caused the pawn's death.  
+* `count` the number of times a pawn needs to die under this specific hediff in order for it to unlock this achievement.
+* `onlyCountPlayerPawns` is true by default. If false, it will also count deaths of non-player pawns.
 
 **Additional Notes**  
 If no `def` is specified, it will count for all HediffDefs.
@@ -153,15 +153,11 @@ If no `def` is specified, it will count for all HediffDefs.
 Tracks pawns having a hediff.
 
 **Fields**  
-`def` the HediffDef applied to a pawn.  
-
-`count` the number of times the HediffDef will need to be applied for this achievement to be unlocked.
-
-`onlyCountSlaves` false by default, if true, only slaves of the colony will be considered to unlock the achievement
-
-`onlyCountGhouls` false by default, if true, only ghouls of the colony will be considered to unlock the achievement
-
-`countAllMapPawns` false by default, if true, all pawns will be considered to unlock the achievement, instead of only colony pawns
+* `def` the HediffDef applied to a pawn.  
+* `count` the number of times the HediffDef will need to be applied for this achievement to be unlocked.
+* `onlyCountSlaves` false by default, if true, only slaves of the colony will be considered to unlock the achievement
+* `onlyCountGhouls` false by default, if true, only ghouls of the colony will be considered to unlock the achievement
+* `countAllMapPawns` false by default, if true, all pawns will be considered to unlock the achievement, instead of only colony pawns
 
 **Additional Notes**  
 If no `def` is specified, any HediffDef will be counted.  
@@ -173,8 +169,8 @@ If no `def` is specified, any HediffDef will be counted.
 Tracks pawns having a list of hediffs.
 
 **Fields**  
-`defs` the HediffDefs being tracked.  
-count -> There is no count field, however `defs` is a dictionary meaning it takes in 2 inputs. The second input is the count.
+* `defs` the HediffDefs being tracked.  
+* count -> There is no count field, however `defs` is a dictionary meaning it takes in 2 inputs. The second input is the count.
 
 eg.
 ```xml
@@ -202,8 +198,8 @@ Counts the amount of different ideoligions present in the colony.
 Tracks an incident being triggered.
 
 **Fields**  
-`def` the IncidentDef being tracked.  
-`count` the number of times this Incident must trigger in order for this achievement to be unlocked.  
+* `def` the IncidentDef being tracked.  
+* `count` the number of times this Incident must trigger in order for this achievement to be unlocked.  
 
 **Additional Notes**  
 If no `def` is specified, any Incident will count
@@ -223,42 +219,28 @@ Tracks pawns eating a thing.
 
 **Fields**  
 
-`count` the amount of ingestions
-
-`ingestorThingDef` the ThingDef of the pawn doing the eating
-
-`ingestorsThingDefs` same as ingestorThingDef, but on a list, to specify different ThingDefs of pawns doing the eating
-
-`foodDef` the ThingDef of the thing being eaten
-
-`checkIfCorpse` false by default. If true it will check if the item is a Corpse
-
-`checkIfTree` false by default. If true it will check if the item is a Tree
-
-`onlyCountAnimals` false by default. If true it will only check animals and not Humanlikes. This variable is the first thing checked
-
-`onlyPlayerFaction` true by default. If false it will check for pawns eating that are not part of the player faction
-
-`quality` checks for a given quality of the item being eaten (useless in vanilla as food never has quality)  
-   
-`includeIngredientDef` checks for a given ThingDef as an ingredient of the thing being eaten
+* `count` the amount of ingestions
+* `ingestorThingDef` the ThingDef of the pawn doing the eating
+* `ingestorsThingDefs` same as ingestorThingDef, but on a list, to specify different ThingDefs of pawns doing the eating
+* `foodDef` the ThingDef of the thing being eaten
+* `checkIfCorpse` false by default. If true it will check if the item is a Corpse
+* `checkIfTree` false by default. If true it will check if the item is a Tree
+* `onlyCountAnimals` false by default. If true it will only check animals and not Humanlikes. This variable is the first thing checked
+* `onlyPlayerFaction` true by default. If false it will check for pawns eating that are not part of the player faction
+* `quality` checks for a given quality of the item being eaten (useless in vanilla as food never has quality)  
+* `includeIngredientDef` checks for a given ThingDef as an ingredient of the thing being eaten
 
 ## ItemTracker
 **Description**
 Tracks the amount of items possessed by the colony.
 
 **Fields**  
-`def` the ThingDef of the item being tracked. 
- 
-`count` the number of this item you need in your colony for this achievement to be unlocked.
-
-`thingList` a list of ThingDefs to track. If this is used, then def is ignored.
-
-`mustHaveAll` if true, it checks that the player has all the items in thingList. If false or not specified, just one item being present will do.
-
-`considerQuality` if true, quality of items will be considered too.
-
-`quality`, by default is Normal, but you can specify it.
+* `def` the ThingDef of the item being tracked. 
+* `count` the number of this item you need in your colony for this achievement to be unlocked.
+* `thingList` a list of ThingDefs to track. If this is used, then def is ignored.
+* `mustHaveAll` if true, it checks that the player has all the items in thingList. If false or not specified, just one item being present will do.
+* `considerQuality` if true, quality of items will be considered too.
+* `quality`, by default is Normal, but you can specify it.
 
 **Additional Notes**  
 This tracker is checked every 2000 ticks to track item counts in the colony.
@@ -269,13 +251,9 @@ Tracks the amount of items crafted by a colonist.
 
 **Fields**  
 * `def` the ThingDef of the item being crafted.  
-
 * `madeFrom` the ThingDef of the Stuff of the `def`.  
-
 * `quality` the minimum Quality of the item being crafted.  
-
 * `count` the number of times this item needs to be crafted in order for this achievement to be unlocked.  
-
 * `includeingredient` if specified, it will check for this ThingDef as an ingredient for the item being crafted
 
 **Additional Notes**  
@@ -288,14 +266,14 @@ If no `Quality` is specified, any will count. Qualities that are higher than wha
 Tracks the amount of pawns killed.
 
 **Fields**  
-`kindDef` the PawnKindDef of the pawn being killed.  
-`raceDef` the ThingDef (race) of the pawn being killed.  
-`factionDefs` the factions the pawn being killed must belong to in order to count.  
-`instigatorFactionDefs` the factions the instigator (pawn / object doing the killing) must belong to in order to count.  
-`count` the number of kills given the other checks are true in order for this achievement to count.  
-`xenotypeDef` the XenotypeDef of the pawn being killed. 
-`instigatorThingDef` the ThingDef of the instigator doing the killing. 
-`weaponDef` the ThingDef of the weapon used by the instigator of the killing.
+* `kindDef` the PawnKindDef of the pawn being killed.  
+* `raceDef` the ThingDef (race) of the pawn being killed.  
+* `factionDefs` the factions the pawn being killed must belong to in order to count.  
+* `instigatorFactionDefs` the factions the instigator (pawn / object doing the killing) must belong to in order to count.  
+* `count` the number of kills given the other checks are true in order for this achievement to count.  
+* `xenotypeDef` the XenotypeDef of the pawn being killed. 
+* `instigatorThingDef` the ThingDef of the instigator doing the killing. 
+* `weaponDef` the ThingDef of the weapon used by the instigator of the killing.
 
 **Additional Notes**  
 `kindDef` and `raceDef` are interchangeable. Use whichever one is more appropriate.  
@@ -328,9 +306,9 @@ No additional fields included.
 Tracks mental breaks being triggered in a colonist.
 
 **Fields**  
-`def` the MentalBreakDef being triggered by a pawn.   
-`count` the number of times a Mental Break must occur in order for this achievement to unlock.  
-`consecutive` the number of pawns that need to be under this Mental Break in order for this achievement to unlock.  
+* `def` the MentalBreakDef being triggered by a pawn.   
+* `count` the number of times a Mental Break must occur in order for this achievement to unlock.  
+* `consecutive` the number of pawns that need to be under this Mental Break in order for this achievement to unlock.  
 
 **Additional Notes**  
 If no `def` is included, it will count all Mental Breaks.  
@@ -351,8 +329,8 @@ This tracker doesn't hook to any base game method, so it just runs once when loa
 Tracks the average colony mood.
 
 **Fields**  
-`mood` the MoodRating being compared.  Options: Below, Equal, Above.  
-`average` the average of the colony being tracked.  
+* `mood` the MoodRating being compared.  Options: Below, Equal, Above.  
+* `average` the average of the colony being tracked.  
 
 **Additional Notes**  
 Use `mood` to determine whether you want to track having _less than, equal to, or greater than_ the `average`.   
@@ -372,8 +350,8 @@ Tracks activations of a Nociosphere.
 Tracks amount of plants harvested by colonists.
 
 **Fields**  
-`def` the ThingDef of the plant to check.
-`count` the amount of plants to harvest.  
+* `def` the ThingDef of the plant to check.
+* `count` the amount of plants to harvest.  
 
 ## PrisonerJoinedTracker
 **Description**
@@ -387,9 +365,9 @@ Tracks amount of prisoners on the colony.
 Tracks quests completion and their outcome.
 
 **Fields**  
-`def` the QuestScriptDef being tracked.  
-`outcome` the Quest outcome required in order for this to be counted. Options: Unknown, Success, Fail, InvalidPreAcceptance.  
-`count` the number of times the quest will need to occur in order for this achievement to unlock.  
+* `def` the QuestScriptDef being tracked.  
+* `outcome` the Quest outcome required in order for this to be counted. Options: Unknown, Success, Fail, InvalidPreAcceptance.  
+* `count` the number of times the quest will need to occur in order for this achievement to unlock.  
 
 **Additional Notes**  
 If `def` is null, any QuestScriptDef will be counted.  
@@ -400,9 +378,9 @@ If `def` is null, any QuestScriptDef will be counted.
 Tracks amount of pawns in the colony.
 
 **Fields**  
-`raceDefs` the ThingDefs (race of the Pawn) being tracked. (Exclusive to RaceDefTracker)
-`kindDefs` the PawnKindDefs being tracked.  (Exclusive to KindDefTracker)
-`requireAll` (true / false) whether all PawnKindDefs in `kindDefs` are required or if only one in the Dictionary must be satisfied for this achievement to be unlocked.  
+* `raceDefs` the ThingDefs (race of the Pawn) being tracked. (Exclusive to RaceDefTracker)
+* `kindDefs` the PawnKindDefs being tracked.  (Exclusive to KindDefTracker)
+* `requireAll` (true / false) whether all PawnKindDefs in `kindDefs` are required or if only one in the Dictionary must be satisfied for this achievement to be unlocked.  
 
 **Additional Notes**  
 `raceDefs` is not optional and must be included if using RaceDefTracker. `raceDefs` is a Dictionary and has 2 entries.
@@ -436,9 +414,9 @@ If `requireAll` is set to false, any PawnKindDef reaching their count will unloc
 Tracks records made by the game. These are the ones that appear on the History -> Statistics screen.
 
 **Fields**  
-`def` the RecordDef being tracked.  
-`count` the count the RecordDef value must be equal or greater than.  
-`total` (true / false) counts RecordDef values across the entire colony and not just a single pawn.  
+* `def` the RecordDef being tracked.  
+* `count` the count the RecordDef value must be equal or greater than.  
+* `total` (true / false) counts RecordDef values across the entire colony and not just a single pawn.  
 
 **Additional Notes**  
 `def` is not optional and must be included.  
@@ -449,9 +427,9 @@ This tracker is for tracking RecordDefs that are event based. These are records 
 Tracks records made by the game. These are the ones that appear on the History -> Statistics screen.
 
 **Fields**  
-`def` the RecordDef being tracked.  
-`count` the count the RecordDef value must be equal or greater than.  
-`total` (true / false) counts RecordDef values across the entire colony and not just a single pawn.  
+* `def` the RecordDef being tracked.  
+* `count` the count the RecordDef value must be equal or greater than.  
+* `total` (true / false) counts RecordDef values across the entire colony and not just a single pawn.  
 
 **Additional Notes**  
 `def` is not optional and must be included.  
@@ -462,9 +440,9 @@ This tracker is for tracking RecordDefs that are time based. These are records t
 Tracks research projects.
 
 **Fields**  
-`def` the ResearchProjectDef being tracked upon the finishing of a project.  
-`tech` the TechLevel of all projects that must be finished in order for this achievement to unlock.  
-`coreModsOnly` (true / false) whether ResearchProjectDefs being checked for total TechLevel unlocked need to be Vanilla or require ResearchProjectDefs from mods.  
+* `def` the ResearchProjectDef being tracked upon the finishing of a project.  
+* `tech` the TechLevel of all projects that must be finished in order for this achievement to unlock.  
+* `coreModsOnly` (true / false) whether ResearchProjectDefs being checked for total TechLevel unlocked need to be Vanilla or require ResearchProjectDefs from mods.  
 
 **Additional Notes**  
 If `def` is not included, any ResearchProjectDef will count.  
@@ -480,9 +458,9 @@ I do not recommend including both `def` and `tech` as the achievement can become
 Tracks amount of royal titles among colonists.
 
 **Fields**  
-`title` the RoyalTitleDef being tracked.  
-`count` the amount of colonists of this title **OR ABOVE** that will be tracked.  
-`countTemporary` is false by default. If set to true, it will also count temporary pawns such as royal permit labourers.
+* `title` the RoyalTitleDef being tracked.  
+* `count` the amount of colonists of this title **OR ABOVE** that will be tracked.  
+* `countTemporary` is false by default. If set to true, it will also count temporary pawns such as royal permit labourers.
 
 **Additional Notes**  
 Note the "or above". A Knight will count for an achievement saying "Get 1 Acolyte"
@@ -492,8 +470,8 @@ Note the "or above". A Knight will count for an achievement saying "Get 1 Acolyt
 Tracks a settlement being defeated by the player.
 
 **Fields**  
-`def` the FactionDef the Settlement being destroyed needs to be in order to be counted.  
-`count` the total number of settlements defeated in order for this achievement to be unlocked.  
+* `def` the FactionDef the Settlement being destroyed needs to be in order to be counted.  
+* `count` the total number of settlements defeated in order for this achievement to be unlocked.  
 
 **Additional Notes**  
 If `def` is not included it will count any settlement being destroyed.  
@@ -503,9 +481,9 @@ If `def` is not included it will count any settlement being destroyed.
 Tracks skills of the colonists.
 
 **Fields**  
-`def` the SkillDef being tracked.  
-`level` the level the SkillDef needs to be in order to be counted.  
-`count` the number of times the SkillDef needs to reach `level` in order for this achievement to be unlocked. (Defaults to 1)  
+* `def` the SkillDef being tracked.  
+* `level` the level the SkillDef needs to be in order to be counted.  
+* `count` the number of times the SkillDef needs to reach `level` in order for this achievement to be unlocked. (Defaults to 1)  
 
 **Additional Notes**  
 If `def` is not included any SkillDef will count.  
@@ -515,8 +493,8 @@ If `def` is not included any SkillDef will count.
 Tracks game time passed.
 
 **Fields**  
-`ticksPassed` the number of ticks that need to pass in order for this achievement to be unlocked.  
-`gameTime` (true / false) whether to count ticks while the game is paused (gameTime = false) or only count ticks while playing and game state is unpaused (gameTime = true).  
+* `ticksPassed` the number of ticks that need to pass in order for this achievement to be unlocked.  
+* `gameTime` (true / false) whether to count ticks while the game is paused (gameTime = false) or only count ticks while playing and game state is unpaused (gameTime = true).  
 
 **Additional Notes**  
 `gameTime` defaults to true.  
@@ -527,10 +505,10 @@ This tracker is solely for tracking time played. How you want to track that time
 Tracks trades being completed.
 
 **Fields**  
-`def` the ThingDef needed to be traded in order to count.  
-`count` the amount of ThingDefs needed to be traded in order for this achievement to unlock.  
-`worth` the total networth of the items being traded during this transation for this achievement to unlock.  
-`singleTransaction` (true / false) require `count` and `worth` to be satisfied in a single transaction.  
+* `def` the ThingDef needed to be traded in order to count.  
+* `count` the amount of ThingDefs needed to be traded in order for this achievement to unlock.  
+* `worth` the total networth of the items being traded during this transation for this achievement to unlock.  
+* `singleTransaction` (true / false) require `count` and `worth` to be satisfied in a single transaction.  
 
 **Additional Notes**  
 If no `def` is included, everything traded will count.  
@@ -554,8 +532,8 @@ This tracker counts wealth across the entire colony, meaning it will unlock if o
 Tracks amount of colonists belonging to a particular xenotype.
 
 **Fields**  
-`xenotypeDefs` a Dictionary of XenotypeDef and int specifying the xenotypes that will be counted and their amounts.
-`countTemporary` is false by default. If set to true, it will also count temporary pawns such as royal permit labourers.
+* `xenotypeDefs` a Dictionary of XenotypeDef and int specifying the xenotypes that will be counted and their amounts.
+* `countTemporary` is false by default. If set to true, it will also count temporary pawns such as royal permit labourers.
 
 Dictionary example for `xenotypeDefs`:
 ```xml
