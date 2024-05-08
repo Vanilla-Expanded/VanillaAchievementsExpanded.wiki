@@ -220,14 +220,23 @@ Tracks pawns eating a thing.
 **Fields**  
 
 `count` the amount of ingestions
+
 `ingestorThingDef` the ThingDef of the pawn doing the eating
+
 `ingestorsThingDefs` same as ingestorThingDef, but on a list, to specify different ThingDefs of pawns doing the eating
+
 `foodDef` the ThingDef of the thing being eaten
+
 `checkIfCorpse` false by default. If true it will check if the item is a Corpse
+
 `checkIfTree` false by default. If true it will check if the item is a Tree
+
 `onlyCountAnimals` false by default. If true it will only check animals and not Humanlikes. This variable is the first thing checked
+
 `onlyPlayerFaction` true by default. If false it will check for pawns eating that are not part of the player faction
-`quality` checks for a given quality of the item being eaten (useless in vanilla as food never has quality)     
+
+`quality` checks for a given quality of the item being eaten (useless in vanilla as food never has quality)  
+   
 `includeIngredientDef` checks for a given ThingDef as an ingredient of the thing being eaten
 
 ## ItemTracker
