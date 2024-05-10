@@ -2,6 +2,8 @@ These are the trackers that can be added to the AchievementDef. As their name su
 
 Here is a summary of all trackers:
 
+* [AbilityCountTracker](#AbilityCountTracker): Counts the amount of abilities colonists have.
+* [AbilityUseTracker](#AbilityUseTracker): Tracks every time an ability is used.
 * [AnimalBondedTracker](#AnimalBondedTracker): Counts the number of animals of a given kindDef that have bonded with a colonist. It doesn't count the amount of animals currently bonded.  
 * [BirthsTracker](#BirthsTracker): Counts the amount of naturally born children in the colony.
 * [BuildingTracker](#BuildingTracker): Counts the amount of built buildings of a given def. It doesn't check if the buildings are still existing, only that their construction was finalized. 
@@ -42,6 +44,38 @@ Here is a summary of all trackers:
 * [XenotypeDefTracker](#XenotypeDefTracker): Tracks amount of colonists belonging to a particular xenotype.
 
 **If a tracker has "Inherits from..." in the title, it means you can use whatever fields are provided in the "Parent" tracker.**
+
+## AbilityCountTracker
+**Description**
+Counts the amount of abilities colonists have.
+
+**Fields**  
+* `count` the amount of abilities possessed by a pawn or all pawns in order to unlock the achievement.  
+* `abilityDef` the defName of the ability being tracked.
+* `abilityDefs` or alternatively, a list of defNames to track different abilities.
+* `onlyPsycast` is false by default. If true, it will only track psycasts, and not other abilities.
+* `total` is false by default. If true, it will count the total amount of abilities across all colonists.
+* `countTemporary` is false by default. If true, temporary pawns such as those granted by a royal permit will count towards `total` too.
+
+## AbilityUseTracker
+**Description**
+Tracks every time an ability is used. 
+
+**Fields**  
+
+* `count` the amount of times the ability or abilities needs to be cast.
+* `abilityDef` the defName of the ability being tracked.
+* `abilityDefs` or alternatively, a list of defNames to track different abilities.
+* `casterThingDef` the ThingDef of the caster.
+* `targetThingDef` the ThingDef of the target.
+* `targetThingDefs` or alternatively, a list of defNames to track different targets.
+* `checkTargetOnlyOfPlayerFaction` false by default, if true, it will only track casts on pawns belonging to player faction.
+* `targetFactionTechLevel` the tech level of the faction the target belongs to.
+* `onlyPsycast` false by default. If true, it will only track psycasts, and not other abilities.
+* `onlyPlayerFaction` true by default. If false, it will also track casts by other faction's pawns.
+* `targetBelowHealthPercentage` a float from 0 to 1 defining the health percentage of the target.
+* `targetOnFire` false by default. If true, it will only track uses of the ability or targets on fire.
+* `targetManhunter` false by default. If true, it will only track uses of the ability or targets on an aggro mental state (Berserk and such probably counts too!).
 
 ## AnimalBondedTracker  
 **Description**
