@@ -38,6 +38,7 @@ Here is a summary of all trackers:
 * [RoyalTitleTracker](#RoyalTitleTracker): Tracks amount of royal titles among colonists.
 * [SettlementDefeatTracker](#SettlementDefeatTracker): Tracks a settlement being defeated by the player.
 * [SkillTracker](#SkillTracker): Tracks skills of the colonists.
+* [SlaveJoinedTracker](#SlaveJoinedTracker): Tracks amount of slaves on the colony.
 * [TimeTracker](#TimeTracker): Tracks game time passed.
 * [TraderTracker](#TraderTracker): Tracks trades being completed.
 * [WealthTracker](#WealthTracker): Tracks colony wealth.
@@ -428,7 +429,7 @@ Tracks amount of pawns in the colony.
 `raceDefs` is not optional and must be included if using RaceDefTracker. `raceDefs` is a Dictionary and has 2 entries.
 `kindDefs` is not optional and must be included if using KindDeftracker. `kindDefs` is a Dictionary and has 2 entries.
 `countTemporary` is true by default. Temporary pawns, such as royal permit labourers will count.
-`countOnlySlaves` is false by default. If true, only slaves of the colony will count.
+
 These trackers are similar in nature and just track a Pawn joining the colony in 2 different ways. Some pawns have multiple PawnKinds
 and thus it is easier to track the race (like humans).
 
@@ -529,6 +530,13 @@ Tracks skills of the colonists.
 
 **Additional Notes**  
 If `def` is not included any SkillDef will count.  
+
+## SlaveJoinedTracker
+**Description**
+Tracks amount of slaves on the colony.
+
+**Fields**  
+`numberOfSlaves` the amount of slaves that will trigger the achievement.  
 
 ## TimeTracker
 **Description**
